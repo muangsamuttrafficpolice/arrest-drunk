@@ -68,6 +68,8 @@ button.s{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 <div><label for="op">ตำแหน่ง</label><input id="op" placeholder="สว.จร.สภ...."></div>
 <div><label for="oph">เบอร์โทร (ต้องใช้เฉพาะหัวหน้าชุด)</label><input id="oph" inputmode="tel"></div>
 <div style="align-self:end"><button type="button" id="addo">+ เพิ่มรายชื่อ</button></div></div>
+<label for="xl">นำเข้ารายชื่อจากไฟล์ Excel (.xlsx / .xls / .csv) — คอลัมน์ A = ยศ ชื่อ-สกุล, B = ตำแหน่ง, C = เบอร์โทร</label><input type="file" id="xl" accept=".xlsx,.xls,.csv">
+<p class="note" id="xlmsg" role="status" style="color:var(--mut)"></p>
 </section>
 
 <section><h2>3. ผู้ต้องหา</h2>
@@ -126,6 +128,7 @@ button.s{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ids=["tdoc","tcatchd","tcatcht","trecd","trect","stn","sn","sage","sid","sadd","body","hgt","skin","hair","vt","vb","vc","vp","dev","mg","lic","fact","stmt","force","cond","more"];
@@ -158,6 +161,8 @@ renderAll();
 document.querySelectorAll(".dt").forEach(e=>e.oninput=()=>{const s=e.value.replace(/\D/g,"").slice(0,8);e.value=s.length>4?s.slice(0,2)+"/"+s.slice(2,4)+"/"+s.slice(4):s.length>2?s.slice(0,2)+"/"+s.slice(2):s});
 document.querySelectorAll(".tt").forEach(e=>e.oninput=()=>{const s=e.value.replace(/\D/g,"").slice(0,4);e.value=s.length>2?s.slice(0,2)+":"+s.slice(2):s});
 $("now").onclick=()=>{const d=new Date(),ds=`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()+543}`,ts=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("trecd").value=ds;$("trect").value=ts};
+$("xl").onchange=async e=>{const f=e.target.files[0];e.target.value="";const m=$("xlmsg");if(!f)return;if(!window.XLSX){m.textContent="โหลดตัวอ่าน Excel ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่";return}
+try{const wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});let add=0,dup=0;rows.forEach((r,i)=>{const n=String(r[0]||"").trim(),p=String(r[1]||"").trim();let ph=String(r[2]||"").trim();if(/^\d{9}$/.test(ph))ph="0"+ph;if(!n)return;if(i===0&&/ชื่อ/.test(n)&&/ตำแหน่ง/.test(p))return;if(roster.some(o=>o.n===n&&o.p===p)){dup++;return}roster.push({n,p,ph,c:false});add++});saveL();renderAll();m.textContent=`นำเข้า ${add} รายชื่อ${dup?` (ข้ามที่ซ้ำ ${dup})`:""} — ติ๊กเลือกผู้ที่ไปจับกุมครั้งนี้ได้เลย`}catch(x){m.textContent="อ่านไฟล์ไม่สำเร็จ: "+x.message}};
 $("addp").onclick=()=>{const t=$("np").value.trim();if(!t){$("np").focus();return}placeList.forEach(o=>o.c=false);placeList.push({t,c:true});$("np").value="";saveL();renderAll()};
 document.querySelectorAll(".dt,.tt").forEach(e=>{const isD=e.classList.contains("dt"),w=document.createElement("div"),h=document.createElement("input"),b=document.createElement("button");w.className="pkw";e.before(w);w.append(e);h.type=isD?"date":"time";h.className="hp";h.tabIndex=-1;h.setAttribute("aria-hidden","true");b.type="button";b.className="s pb";b.textContent=isD?"📅":"🕐";b.setAttribute("aria-label",isD?"เลือกวันที่จากปฏิทิน":"เลือกเวลา");
  b.onclick=()=>{const m=isD?e.value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/):e.value.match(/^(\d\d):(\d\d)$/);h.value=m?(isD?`${m[3]-543}-${m[2]}-${m[1]}`:`${m[1]}:${m[2]}`):"";try{h.showPicker()}catch(x){h.focus();h.click()}};
