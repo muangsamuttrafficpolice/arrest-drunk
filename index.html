@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>บันทึกจับกุมเมาแล้วขับ</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mut:#5b667a;--line:#d5dbe5;--acc:#0b3d91;--warn:#b45309;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#16203a;--ink:#e8edf7;--mut:#9aa7c0;--line:#2a3757;--acc:#6ea0ff;--warn:#f5b04c;--on:#0d1424}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#16203a;--ink:#e8edf7;--mut:#9aa7c0;--line:#2a3757;--acc:#6ea0ff;--warn:#f5b04c;--on:#0d1424}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Sarabun","Noto Sans Thai",system-ui,sans-serif}
+header{background:#0b1630;color:#fff;padding:20px 16px}
+header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;color:#b9c5e0;font-size:.95rem}
+main{max-width:760px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:1.1rem;margin:0 0 6px;color:var(--acc)}
+label{display:block;font-size:.9rem;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+textarea{min-height:80px;resize:vertical}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.chk input[type=checkbox]{width:auto;margin-top:8px}
+.chk label{margin:0;color:var(--ink);font-size:1rem;flex:1}
+button{font:inherit;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--acc);color:var(--on);font-weight:600}
+button.s{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.note{font-size:.85rem;color:var(--warn);margin:6px 0 0}
+.th{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.th div{position:relative;width:104px}
+.th img{width:104px;height:104px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.th b{position:absolute;top:2px;right:2px;background:#000a;color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;cursor:pointer;line-height:24px}
+.li{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.li label{margin:0;flex:1;color:var(--ink);font-size:1rem;display:flex;gap:10px;align-items:flex-start}
+.li input[type=checkbox]{width:auto;margin-top:7px}
+.li small{display:block;color:var(--mut)}
+.ib{padding:4px 10px;background:transparent;color:var(--acc);border:1px solid var(--line);font-weight:400}
+.li input[type=radio]{width:auto}
+.li label.lr{flex:none;font-size:.85rem;color:var(--mut);align-items:center;gap:4px}
+.pkw{position:relative;display:flex;gap:6px}
+.pkw input.dt,.pkw input.tt{flex:1;min-width:0}
+.pkw .pb{flex:none;padding:6px 10px}
+.pkw .hp{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>บันทึกจับกุมข้อหาเมาแล้วขับ</h1><p>กรอกเรียงจากบนลงล่างตามลำดับในบันทึก ได้ไฟล์ Word ครบทั้งชุด: บันทึกจับกุม · แบบ ม.๒๓ · แบบแจ้ง ม.๒๒ · ภาพถ่ายผู้ต้องหา — ไม่ส่งข้อมูลออกจากเครื่อง</p></header>
+<main>
+<section><h2>1. วันเวลาและสถานที่</h2>
+<label for="tdoc">วันที่ (หัวบันทึก) ว/ด/ป</label><input id="tdoc" class="dt" inputmode="numeric" placeholder="11/04/2569" maxlength="10">
+<div class="g"><div><label for="tcatchd">วัน/เดือน/ปี ที่จับกุม</label><input id="tcatchd" class="dt" inputmode="numeric" placeholder="ว/ด/ป" maxlength="10"></div>
+<div><label for="tcatcht">เวลาที่จับกุม (..:.. น.)</label><input id="tcatcht" class="tt" inputmode="numeric" placeholder="20:20" maxlength="5"></div>
+<div><label for="trecd">วัน/เดือน/ปี ที่บันทึก</label><input id="trecd" class="dt" inputmode="numeric" placeholder="ว/ด/ป" maxlength="10"></div>
+<div><label for="trect">เวลาที่บันทึก (..:.. น.)</label><input id="trect" class="tt" inputmode="numeric" placeholder="20:40" maxlength="5"></div></div>
+<button class="s" type="button" id="now" style="margin-top:10px">ใช้วันเวลาปัจจุบัน (เฉพาะวัน/เวลาที่บันทึก)</button>
+<label for="stn">สถานที่บันทึก / สถานีตำรวจ</label><input id="stn" placeholder="สภ.เมืองสมุทรปราการ ต.ปากน้ำ อ.เมือง จว.สมุทรปราการ">
+<label id="pll-l">สถานที่เกิดเหตุ / จับกุม (ติ๊กเลือก 1 แห่ง)</label><div id="pll" role="group" aria-labelledby="pll-l"></div>
+<label for="np">เพิ่มสถานที่ใหม่เข้ารายการ</label><input id="np" placeholder="หน้า ... ถนน ตำบล อำเภอ จังหวัด"><button type="button" id="addp" style="margin-top:8px">+ เพิ่มสถานที่</button>
+</section>
+
+<section><h2>2. เจ้าพนักงานผู้จับกุม</h2>
+<p class="note" style="color:var(--mut)">ติ๊กผู้ที่ไปจับกุมครั้งนี้ เลือกหัวหน้าชุดได้ 1 คน (เบอร์โทรใช้เฉพาะหัวหน้าชุด) ลำดับตามรายการ (ปรับด้วย ↑ ↓) รายชื่อจำไว้ในเครื่องนี้ ไม่ต้องกรอกซ้ำ</p>
+<div id="rost"></div>
+<div class="g"><div><label for="on">ยศ ชื่อ-สกุล</label><input id="on" placeholder="พ.ต.ต.สุระพล วงศ์วันดี"></div>
+<div><label for="op">ตำแหน่ง</label><input id="op" placeholder="สว.จร.สภ...."></div>
+<div><label for="oph">เบอร์โทร (ต้องใช้เฉพาะหัวหน้าชุด)</label><input id="oph" inputmode="tel"></div>
+<div style="align-self:end"><button type="button" id="addo">+ เพิ่มรายชื่อ</button></div></div>
+</section>
+
+<section><h2>3. ผู้ต้องหา</h2>
+<div class="g"><div><label for="sn">ชื่อ-สกุล (รวมคำนำหน้า)</label><input id="sn"></div><div><label for="sage">อายุ (ปี)</label><input id="sage" inputmode="numeric"></div>
+<div><label for="sid">เลขบัตรประชาชน</label><input id="sid" inputmode="numeric"></div><div><label for="sadd">ที่อยู่</label><input id="sadd"></div>
+<div><label for="body">รูปร่าง</label><input id="body" placeholder="ท้วม / ผอม / สันทัด"></div><div><label for="hgt">สูงประมาณ (ซม.)</label><input id="hgt" inputmode="numeric"></div>
+<div><label for="skin">ผิวสี</label><input id="skin"></div><div><label for="hair">ทรงผม</label><input id="hair"></div></div>
+<label for="ph">รูปถ่ายผู้ต้องหา (เลือกได้หลายรูป จะต่อท้ายเอกสารเป็นหน้า “ภาพถ่ายขณะควบคุมตัว”)</label>
+<input type="file" id="ph" accept="image/*" multiple>
+<div class="th" id="thumbs"></div>
+<p class="note">รูปอยู่ในหน่วยความจำของเบราว์เซอร์รอบนี้เท่านั้น ไม่ถูกบันทึกในร่าง</p>
+</section>
+
+<section><h2>4. ยานพาหนะ</h2>
+<div class="g"><div><label for="vt">ประเภทรถ</label><select id="vt"><option>รถจักรยานยนต์</option><option>รถยนต์นั่ง</option><option>รถกระบะ</option><option>รถบรรทุก</option><option>อื่น ๆ</option></select></div>
+<div><label for="vb">ยี่ห้อ</label><input id="vb"></div><div><label for="vc">สี</label><input id="vc"></div><div><label for="vp">หมายเลขทะเบียน</label><input id="vp"></div></div>
+<label for="vph">รูปยานพาหนะ (เลือกได้หลายรูป)</label><input type="file" id="vph" accept="image/*" multiple>
+<div class="th" id="vthumbs"></div>
+</section>
+
+<section><h2>5. การตรวจวัดแอลกอฮอล์</h2>
+<div class="g"><div><label for="dev">เครื่องตรวจ (รุ่น และหมายเลขเครื่อง)</label><input id="dev" placeholder="Lifeloc FC20BT หมายเลข ..."></div>
+<div><label for="mg">ผลตรวจ (มิลลิกรัมเปอร์เซ็นต์)</label><input id="mg" inputmode="decimal"></div></div>
+<div class="chk"><input type="checkbox" id="cert"><label for="cert">เครื่องผ่านการรับรองจากกรมวิทยาศาสตร์การแพทย์</label></div>
+<div class="chk"><input type="checkbox" id="refuse"><label for="refuse">ผู้ต้องหาปฏิเสธการตรวจวัด</label></div>
+</section>
+<section><h2>6. ใบอนุญาตขับขี่</h2>
+<div class="chk"><input type="checkbox" id="nolic" checked><label for="nolic">ไม่สามารถแสดงใบอนุญาตขับขี่ได้</label></div>
+<label for="lic">ผลตรวจสอบใบอนุญาตในระบบ</label><input id="lic" value="เมื่อเช็คในระบบขนส่งปรากฏว่าผู้ต้องหาไม่เคยได้รับอนุญาตให้ขับรถ">
+</section>
+
+<section><h2>7. ข้อหา</h2>
+<p class="note" style="color:var(--mut)">ติ๊กข้อหาที่ใช้ ลำดับตามรายการ (ปรับด้วย ↑ ↓) ข้อหาที่เพิ่มจะจำไว้ในเครื่องนี้</p>
+<div id="chl"></div>
+<label for="nc">เพิ่มข้อหาใหม่เข้ารายการ</label><textarea id="nc" style="min-height:56px"></textarea>
+<button type="button" id="addc" style="margin-top:8px">+ เพิ่มข้อหา</button>
+<p class="note">มาตราและเกณฑ์ต่าง ๆ ต้องตรวจให้ตรงกับกฎหมายและแนวปฏิบัติของหน่วยก่อนใช้งานจริง</p>
+</section>
+
+<section><h2>8. พฤติการณ์แห่งการจับกุม</h2>
+<button class="s" id="gen" type="button">ร่างพฤติการณ์จากข้อมูลที่กรอก</button>
+<label for="fact">พฤติการณ์ (แก้ได้)</label><textarea id="fact" style="min-height:240px"></textarea>
+</section>
+
+<section><h2>9. คำให้การ และข้อมูลท้ายบันทึก</h2>
+<label for="stmt">คำให้การในชั้นจับกุม</label><select id="stmt"><option>รับสารภาพตลอดข้อกล่าวหา</option><option>ปฏิเสธข้อกล่าวหา</option><option>ไม่ให้การในชั้นจับกุม</option></select>
+<div class="g"><div><label for="force">เหตุสุดวิสัยที่บันทึกภาพ/เสียงไม่ได้</label><input id="force" value="ไม่มี"></div>
+<div><label for="cond">สภาพร่างกาย/จิตใจ (ก่อนควบคุม–ก่อนปล่อย)</label><input id="cond" value="ไม่มี"></div></div>
+<label for="more">บันทึกอื่น ๆ เพิ่มเติม</label><input id="more" value="ไม่มี">
+</section>
+
+<div class="bar">
+<button id="dl" type="button">ดาวน์โหลดไฟล์ Word</button>
+<button class="s" id="save" type="button">บันทึกร่างในเครื่อง</button>
+<button class="s" id="clr" type="button">ล้างฟอร์ม</button>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ids=["tdoc","tcatchd","tcatcht","trecd","trect","stn","sn","sage","sid","sadd","body","hgt","skin","hair","vt","vb","vc","vp","dev","mg","lic","fact","stmt","force","cond","more"];
+const cks=["cert","refuse","nolic"];
+const mon=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const pad=n=>String(n).padStart(2,"0");
+const dmy=v=>v||"../../....";
+const tm=v=>v||"..:..";
+const val=id=>$(id).value.trim()||"........";
+let photos=[];
+$("ph").onchange=e=>{[...e.target.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);photos.push({u:c.toDataURL("image/jpeg",.85),w:c.width,h:c.height});show()};im.src=r.result};r.readAsDataURL(f)});e.target.value=""};
+function show(){$("thumbs").innerHTML="";photos.forEach((p,i)=>{const d=document.createElement("div"),m=document.createElement("img"),x=document.createElement("b");m.src=p.u;m.alt="รูปที่ "+(i+1);x.textContent="×";x.setAttribute("role","button");x.setAttribute("aria-label","ลบรูป");x.onclick=()=>{photos.splice(i,1);show()};d.append(m,x);$("thumbs").append(d)})}
+let vphotos=[];
+$("vph").onchange=e=>{[...e.target.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);vphotos.push({u:c.toDataURL("image/jpeg",.85),w:c.width,h:c.height});vshow()};im.src=r.result};r.readAsDataURL(f)});e.target.value=""};
+function vshow(){$("vthumbs").innerHTML="";vphotos.forEach((p,i)=>{const d=document.createElement("div"),m=document.createElement("img"),x=document.createElement("b");m.src=p.u;m.alt="รูปยานพาหนะ "+(i+1);x.textContent="×";x.setAttribute("role","button");x.setAttribute("aria-label","ลบรูป");x.onclick=()=>{vphotos.splice(i,1);vshow()};d.append(m,x);$("vthumbs").append(d)})}
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LK="dui-lists";
+const headOf=()=>roster.find(r=>r.c&&r.l)||roster.find(r=>r.c);
+let placeList=[],roster=[],chList=[{t:"เป็นผู้ขับขี่รถในขณะเมาสุรา หรือของเมาอย่างอื่น ตาม พ.ร.บ.จราจรทางบก มาตรา 43(2)",c:true},{t:"ขับรถโดยไม่ได้รับอนุญาตขับรถ พ.ร.บ.รถยนต์ฯ มาตรา 64",c:false}];
+try{const s=JSON.parse(localStorage.getItem(LK)||"null");if(s){roster=s.roster||[];chList=s.chList||chList;placeList=s.placeList||[]}}catch(e){}
+function saveL(){try{localStorage.setItem(LK,JSON.stringify({roster,chList,placeList}))}catch(e){}}
+function ib(txt,label,fn){const b=document.createElement("button");b.type="button";b.className="ib";b.textContent=txt;b.setAttribute("aria-label",label);b.onclick=fn;return b}
+function renderList(arr,box,lab){box.innerHTML="";if(!arr.length){box.textContent="ยังไม่มีรายการ เพิ่มด้านล่าง";return}
+ arr.forEach((it,i)=>{const row=document.createElement("div");row.className="li";const l=document.createElement("label"),cb=document.createElement("input"),sp=document.createElement("span");cb.type="checkbox";cb.checked=!!it.c;cb.onchange=()=>{it.c=cb.checked;if(!it.c)it.l=false;if(arr.single&&it.c)arr.forEach(o=>{if(o!==it)o.c=false});saveL();renderAll()};sp.innerHTML=lab(it);l.append(cb,sp);const extra=[];if(arr===roster){const lb=document.createElement("label"),rd=document.createElement("input");lb.className="lr";rd.type="radio";rd.name="lead";rd.checked=it===headOf();rd.onchange=()=>{arr.forEach(o=>o.l=false);it.l=true;it.c=true;saveL();renderAll()};lb.append(rd," หัวหน้าชุด");extra.push(lb)}
+ row.append(l,...extra,ib("↑","เลื่อนขึ้น",()=>{if(i){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];saveL();renderAll()}}),ib("↓","เลื่อนลง",()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];saveL();renderAll()}}),ib("✕","ลบออกจากรายการ",()=>{arr.splice(i,1);saveL();renderAll()}));box.append(row)})}
+function renderAll(){const lead=headOf();renderList(roster,$("rost"),r=>`${esc(r.n)}${r===lead?" <b>(หัวหน้าชุด)</b>":""}<small>${esc(r.p)}${r===lead&&r.ph?" · โทร "+esc(r.ph):""}</small>`);renderList(chList,$("chl"),x=>esc(x.t));placeList.single=true;renderList(placeList,$("pll"),x=>esc(x.t))}
+$("addo").onclick=()=>{const n=$("on").value.trim();if(!n){$("on").focus();return}roster.push({n,p:$("op").value.trim(),ph:$("oph").value.trim(),c:true});["on","op","oph"].forEach(i=>$(i).value="");saveL();renderAll()};
+$("addc").onclick=()=>{const t=$("nc").value.trim();if(!t){$("nc").focus();return}chList.push({t,c:true});$("nc").value="";saveL();renderAll()};
+renderAll();
+document.querySelectorAll(".dt").forEach(e=>e.oninput=()=>{const s=e.value.replace(/\D/g,"").slice(0,8);e.value=s.length>4?s.slice(0,2)+"/"+s.slice(2,4)+"/"+s.slice(4):s.length>2?s.slice(0,2)+"/"+s.slice(2):s});
+document.querySelectorAll(".tt").forEach(e=>e.oninput=()=>{const s=e.value.replace(/\D/g,"").slice(0,4);e.value=s.length>2?s.slice(0,2)+":"+s.slice(2):s});
+$("now").onclick=()=>{const d=new Date(),ds=`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()+543}`,ts=`${pad(d.getHours())}:${pad(d.getMinutes())}`;$("trecd").value=ds;$("trect").value=ts};
+$("addp").onclick=()=>{const t=$("np").value.trim();if(!t){$("np").focus();return}placeList.forEach(o=>o.c=false);placeList.push({t,c:true});$("np").value="";saveL();renderAll()};
+document.querySelectorAll(".dt,.tt").forEach(e=>{const isD=e.classList.contains("dt"),w=document.createElement("div"),h=document.createElement("input"),b=document.createElement("button");w.className="pkw";e.before(w);w.append(e);h.type=isD?"date":"time";h.className="hp";h.tabIndex=-1;h.setAttribute("aria-hidden","true");b.type="button";b.className="s pb";b.textContent=isD?"📅":"🕐";b.setAttribute("aria-label",isD?"เลือกวันที่จากปฏิทิน":"เลือกเวลา");
+ b.onclick=()=>{const m=isD?e.value.match(/^(\d\d)\/(\d\d)\/(\d{4})$/):e.value.match(/^(\d\d):(\d\d)$/);h.value=m?(isD?`${m[3]-543}-${m[2]}-${m[1]}`:`${m[1]}:${m[2]}`):"";try{h.showPicker()}catch(x){h.focus();h.click()}};
+ h.onchange=()=>{if(!h.value)return;if(isD){const[y,mo,d]=h.value.split("-");e.value=`${d}/${mo}/${+y+543}`}else e.value=h.value};
+ w.append(b,h)});
+function charges(){return chList.filter(x=>x.c).map(x=>x.t)}
+function draft(){
+  const veh=`${$("vt").value} ยี่ห้อ ${val("vb")} สี ${val("vc")} หมายเลขทะเบียน ${val("vp")}`;
+  const t=$("refuse").checked?`ได้ขอให้ผู้ต้องหาเป่าตรวจวัดปริมาณแอลกอฮอล์ แต่ผู้ต้องหาปฏิเสธไม่ยอมตรวจวัด`:`ได้ขอทำการตรวจวัดระดับแอลกอฮอล์ด้วยเครื่องตรวจวัดปริมาณแอลกอฮอล์จากลมหายใจ เครื่อง ${val("dev")}${$("cert").checked?" ซึ่งผ่านการรับรองผลจากกรมวิทยาศาสตร์การแพทย์ กระทรวงสาธารณสุข":""} ผลการตรวจพบว่ามีปริมาณแอลกอฮอล์ในกระแสเลือดเกินกฎหมายกำหนด คือวัดได้ ${val("mg")} มิลลิกรัมเปอร์เซ็นต์`;
+  const l=$("nolic").checked?` เมื่อขอตรวจสอบใบอนุญาตขับขี่ ปรากฏว่าผู้ต้องหาไม่สามารถแสดงใบอนุญาตขับขี่ให้เจ้าพนักงานจราจรดูได้ ${$("lic").value.trim()}`:"";
+  $("fact").value=`กล่าวคือตามวันเวลาที่เกิดเหตุ เจ้าหน้าที่ตรวจชุดจับกุมได้ตั้งจุดกวดขันวินัยจราจรบริเวณที่เกิดเหตุ พบผู้ขับขี่${veh} ผ่านในทางเดินรถ พบว่าผู้ต้องหามีเหตุอันควรสงสัยว่าขับขี่รถในขณะเมาสุรา จึงได้เรียกให้หยุดรถและแสดงตัวเป็นเจ้าหน้าที่ตำรวจ ${t}${l} จึงได้แจ้งข้อกล่าวหา พฤติการณ์แห่งคดี และสิทธิให้ผู้ต้องหาทราบ และนำส่งพนักงานสอบสวน ${val("stn")} ดำเนินคดีตามกฎหมายต่อไป`;
+}
+$("gen").onclick=draft;
+
+function make(){
+  const D=window.docx,A=D.AlignmentType;
+  const P=(p,o={})=>new D.Paragraph({children:(typeof p==="string"?[[p]]:p).map(x=>new D.TextRun({text:x[0],bold:!!x[1]})),alignment:o.al,spacing:{after:o.after??80},indent:o.ind?{left:o.ind}:undefined,pageBreakBefore:!!o.pb});
+  const R=t=>P(t,{al:A.RIGHT});
+  const hd=headOf(),sel=hd?[hd,...roster.filter(r=>r.c&&r!==hd)]:[],lead=hd||{n:"........",p:"........",ph:"........"};const sn=val("sn"),off=lead.n,pos=lead.p||"........",stn=val("stn"),place=(placeList.find(x=>x.c)||{}).t||"........",ph=lead.ph||"........";
+  const d1=`${dmy($("tcatchd").value)} เวลา ${tm($("tcatcht").value)} น.`,d2=`${dmy($("trecd").value)} เวลา ${tm($("trect").value)} น.`;
+  const ch=charges(),team=sel.slice(1).map(r=>r.n);
+  const age=`${sn} อายุ ${val("sage")} ปี`;
+  const rights=["ผู้ต้องหามีสิทธิแจ้งหรือขอให้เจ้าพนักงานแจ้งให้ญาติหรือผู้ที่ไว้วางใจทราบถึงการจับกุม และสถานที่ควบคุมตัว","มีสิทธิที่จะพบหรือปรึกษาทนายความหรือผู้ซึ่งเป็นทนายความ","ผู้ต้องหามีสิทธิให้ทนายความหรือผู้ที่ตนไว้วางใจเข้าร่วมฟังการสอบสวน","ผู้ต้องหามีสิทธิได้รับการเยี่ยม หรือติดต่อกับญาติตามสมควร","ผู้ต้องหามีสิทธิได้รับการรักษาพยาบาลโดยเร็วเมื่อเกิดอาการเจ็บป่วย","มีสิทธิที่จะให้การ หรือไม่ให้การก็ได้ ถ้อยคำให้การของผู้ถูกจับอาจใช้เป็นพยานหลักฐานในการพิจารณาคดีได้"];
+  const sig=()=>[R(`(ลงชื่อ) .......................................... ผู้ถูกควบคุม`),R(`( ${sn} )`),R(`(ลงชื่อ) .......................................... ผู้ทำบันทึกควบคุม`),R(`( ${off} )`)];
+  const c=[];
+  // ส่วนที่ 1 บันทึกการจับกุม
+  c.push(P([["บันทึกการจับกุม",1]],{al:A.CENTER}),R(`วันที่ ${dmy($("tdoc").value)}`),
+    P([["วัน/เดือน/ปี ที่จับกุม ",1],[d1]]),P([["วัน/เดือน/ปี ที่บันทึก ",1],[d2]]),P([["สถานที่บันทึก ",1],[stn]]),P([["สถานที่เกิดเหตุ/จับกุม ",1],[place]]),
+    P([[`วันนี้ ( ${dmy($("tcatchd").value)} ) เวลา ${tm($("tcatcht").value)} น. `],["เจ้าพนักงานตำรวจ"],[` ${stn} ประกอบด้วย`]]),
+    P(`${off} ${pos}${team.length?" พร้อมกำลัง":""}`,{ind:720}),...sel.slice(1).map(r=>P(`${r.n} ${r.p||""}`,{ind:720})),
+    P([["ได้ร่วมกันจับกุมตัว ",1],[age]]),P([["เลขบัตรประชาชน ",1],[val("sid")]]),P([["อยู่บ้านเลขที่ ",1],[val("sadd")]]),
+    P([["โดยกล่าวหาว่ากระทำผิด",1]]),...(ch.length?ch:["........"]).map((x,i)=>P(`${i+1}. ${x}`,{ind:720})),
+    P([["พฤติการณ์แห่งการจับกุม",1]]),P($("fact").value.trim()||"........",{ind:720}),
+    P([["ได้แจ้งข้อกล่าวหา พร้อมทั้งได้แจ้งสิทธิให้ผู้ถูกจับทราบว่า",1]]),...rights.map((x,i)=>P(`${i+1}. ${x}`,{ind:720})),
+    P(`เบื้องต้นให้ผู้ต้องหาทราบและเข้าใจดี จึงควบคุมตัวส่งพนักงานสอบสวน ${stn}`),
+    P([["ผู้ต้องหาทราบสิทธิ/ข้อกล่าวหา/ข้อหา และได้ให้การในชั้นจับกุม ",1],[$("stmt").value,1]]),
+    P("อนึ่ง ในการจับกุมและควบคุมตัวในครั้งนี้ เจ้าพนักงานผู้จับได้บันทึกภาพและเสียงอย่างต่อเนื่องในขณะจับและควบคุม จนกระทั่งส่งตัวให้พนักงานสอบสวนไว้แล้ว"),
+    P([["บันทึกเหตุสุดวิสัย ",1],["(กรณีมีเหตุสุดวิสัยที่ไม่สามารถกระทำได้ ให้บันทึกเหตุนั้นไว้เป็นหลักฐานว่าเพราะเหตุใด) "],[val("force"),1]]),
+    P("อนึ่งในการจับกุมครั้งนี้ เจ้าพนักงานตำรวจชุดจับกุมมิได้ทำร้ายร่างกายผู้ถูกจับ หรือผู้อื่นใดให้ได้รับอันตรายแก่กายหรือจิตใจหรือทำให้ทรัพย์สินของผู้ถูกจับหรือผู้อื่นใดชำรุด สูญหาย เสียหาย หรือเสื่อมค่า หรือนำมาเป็นประโยชน์ส่วนตนหรือบุคคลอื่นแต่อย่างใด และได้มอบสำเนาบันทึกการจับกุมให้ผู้ต้องหาไปแล้ว ได้อ่านบันทึกให้ผู้ต้องหาฟังและอ่านเอง และรับรองว่าถูกต้องจึงให้ลงชื่อไว้เป็นหลักฐาน",{ind:720}),
+    R("(ลงชื่อ) .......................................... ผู้ถูกจับกุม/อ่าน"),R(`( ${sn} )`),
+    R("(ลงชื่อ) .......................................... ผู้จับกุม/บันทึก/ผู้กล่าวหา"),R(`( ${off} )`),R(pos));
+  team.forEach(n=>{c.push(R("(ลงชื่อ) .......................................... ผู้จับกุม"),R(`( ${n} )`))});
+  // ส่วนที่ 2 แบบ ม.23
+  const cell=(ps,w)=>new D.TableCell({children:ps,width:{size:w,type:D.WidthType.PERCENTAGE},margins:{top:60,bottom:60,left:100,right:100}});
+  const row=(a,b)=>new D.TableRow({children:[cell([P([[a,1]],{after:0})],34),cell(b.map(x=>P(x,{after:40})),66)]});
+  c.push(P([["แบบบันทึกข้อมูลเกี่ยวกับผู้ถูกควบคุมตัวตามมาตรา ๒๓ แห่งพระราชบัญญัติป้องกันและปราบปรามการทรมานและการกระทำให้สูญหาย พ.ศ. ๒๕๖๕",1]],{al:A.CENTER,pb:true}),
+   new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:[
+    row("1 ข้อมูลอัตลักษณ์เกี่ยวกับผู้ถูกควบคุมตัว",[`ชื่อ ${age}`,`เลขบัตร ${val("sid")}  หนังสือเดินทาง -`,`ที่อยู่ ${val("sadd")}`,`รูปร่าง ${val("body")} สูงประมาณ ${val("hgt")} ซม. ผิวสี ${val("skin")} ทรงผม ${val("hair")}`,"รูปถ่ายของผู้ถูกควบคุม (ปรากฏตามที่แนบท้ายบันทึก)"]),
+    row("2 วันเวลา สถานที่ควบคุมตัว และเจ้าหน้าที่ผู้ควบคุมตัว",[`วันที่ถูกควบคุมตัว ${d1}`,`สถานที่ที่ถูกควบคุมตัว ${stn}`,`เจ้าหน้าที่ผู้ทำการควบคุมตัว ${off} ตำแหน่ง ${pos}`,`หมายเลขติดต่อ ${ph}`]),
+    row("3 คำสั่งที่ให้มีการควบคุมตัว และเหตุแห่งการออกคำสั่ง",["ความผิดซึ่งหน้า"]),
+    row("4 เจ้าหน้าที่ของรัฐผู้ออกคำสั่งให้ควบคุมตัว",[`ชื่อ ${off} ตำแหน่ง ${pos}`]),
+    row("5 วัน/เวลา/สถานที่ปล่อยตัว หรือส่งมอบ",[`ส่งมอบตัวพนักงานสอบสวน ${stn}`,"วันที่ .................. เวลา .................."]),
+    row("6 สภาพร่างกายและจิตใจ (เห็นได้ด้วยตาเปล่า)",[`ก่อนถูกควบคุมตัว/ก่อนปล่อยตัว ${val("cond")}`]),
+    row("7 ข้อมูลอื่น ๆ ที่คณะกรรมการกำหนด",["-"])]}),
+   P(""),...sig(),
+   P([["บันทึกแนบท้ายเพิ่มเติม",1]],{al:A.CENTER}),
+   P(`8. เหตุสุดวิสัยที่ไม่สามารถบันทึกภาพและเสียงตามมาตรา 22 วรรคหนึ่งได้ ${val("force")}`),P(`9. บันทึกอื่น ๆ เพิ่มเติม (ถ้ามี) ${val("more")}`),...sig());
+  // ส่วนที่ 3 แบบแจ้ง ม.22
+  c.push(P([["แบบแจ้งเรื่องการควบคุมตัวโดยเจ้าหน้าที่ของรัฐ",1]],{al:A.CENTER,pb:true}),
+   P([["(1) ข้อมูลของผู้ถูกจับและควบคุม",1]]),P(`ชื่อ-นามสกุล ${age}`,{ind:720}),P(`เลขบัตรประชาชน ${val("sid")}`,{ind:720}),P(`อยู่บ้านเลขที่ ${val("sadd")}`,{ind:720}),
+   P([["(2) วัน เวลา และสถานที่ที่ทำการจับและควบคุม",1]]),P(`วันที่ ${d1}`,{ind:720}),P(`สถานที่จับกุม ${place}`,{ind:720}),P(`สถานที่ควบคุม ${stn}`,{ind:720}),
+   P([["(3) พฤติการณ์ในการจับและควบคุมบุคคลดังกล่าวโดยย่อ",1]]),P($("fact").value.trim()||"........",{ind:720}),
+   P([["(4) สถานที่ควบคุมตัวบุคคลดังกล่าวไว้",1]]),P(stn,{ind:720}),
+   P([["(5) ภาพถ่ายผู้ถูกจับและควบคุม ตามข้อ (1) (เป็นภาพแนบท้าย)",1]]),
+   P([["(6) ชื่อเจ้าหน้าที่รัฐผู้รับผิดชอบที่ทำการจับและควบคุมตามมาตรา 22",1]]),P(`ชื่อ-นามสกุล ${off} ตำแหน่ง ${pos}`,{ind:720}),P(`หมายเลขโทรศัพท์ ${ph}`,{ind:720}),
+   P([["(7) เหตุสุดวิสัยในกรณีที่ไม่สามารถบันทึกภาพและเสียงได้ (ถ้ามี) ",1],[val("force")]]),
+   P([["(8) ชื่อเจ้าหน้าที่ของรัฐผู้แจ้ง",1]]),P(`ชื่อ-นามสกุล ${off} ตำแหน่ง ${pos}`,{ind:720}),P(`หมายเลขโทรศัพท์ ${ph}`,{ind:720}),
+   R("ลงชื่อ .......................................... ผู้ทำบันทึกควบคุม"),R("ลงชื่อ .......................................... ผู้ถูกควบคุม"));
+  // ส่วนที่ 4 ภาพถ่าย
+  c.push(P([["ภาพถ่ายขณะควบคุมตัว",1]],{al:A.CENTER,pb:true}));
+  const grid=arr=>{if(!arr.length)return;
+    const cells=arr.map(p=>{const w=270,h=Math.round(w*p.h/p.w);const b=Uint8Array.from(atob(p.u.split(",")[1]),x=>x.charCodeAt(0));
+      return new D.TableCell({width:{size:50,type:D.WidthType.PERCENTAGE},children:[new D.Paragraph({alignment:A.CENTER,children:[new D.ImageRun({data:b,transformation:{width:w,height:Math.min(h,360)},type:"jpg"})]})]})});
+    const rows=[];for(let i=0;i<cells.length;i+=2){const r=cells.slice(i,i+2);if(r.length<2)r.push(new D.TableCell({children:[P("")]}));rows.push(new D.TableRow({children:r}))}
+    c.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows}),P(""));
+  };
+  grid(photos);if(vphotos.length)c.push(P([["ภาพยานพาหนะ",1]],{al:A.CENTER}));grid(vphotos);
+  c.push(P("ลงชื่อ .......................................... ผู้ทำบันทึกควบคุม    ลงชื่อ .......................................... ผู้ถูกควบคุม"));
+  return new D.Document({styles:{default:{document:{run:{font:"TH SarabunPSK",size:32}}}},sections:[{properties:{page:{margin:{top:1134,bottom:1134,left:1417,right:1134}}},children:c}]});
+}
+$("dl").onclick=async()=>{
+  if(!window.docx){alert("โหลดตัวสร้างไฟล์ Word ไม่สำเร็จ ตรวจการเชื่อมต่อแล้วลองใหม่");return}
+  try{const b=await window.docx.Packer.toBlob(make());const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="บันทึกจับกุมเมาแล้วขับ.docx";document.body.append(a);a.click();a.remove()}catch(e){alert("สร้างไฟล์ไม่สำเร็จ: "+e.message)}
+};
+$("save").onclick=()=>{try{const o={};ids.forEach(i=>o[i]=$(i).value);cks.forEach(i=>o[i]=$(i).checked);localStorage.setItem("dui-v2",JSON.stringify(o));alert("บันทึกร่างแล้ว (ไม่รวมรูปภาพ)")}catch(e){alert("บันทึกในเครื่องไม่ได้")}};
+$("clr").onclick=()=>{if(confirm("ล้างข้อมูลทั้งหมด?")){ids.forEach(i=>{if(!["vt","lic","t1","t2","stmt","force","cond","more"].includes(i))$(i).value=""});cks.forEach(i=>$(i).checked=["c1","nolic"].includes(i));photos=[];show();vphotos=[];vshow();roster.forEach(r=>{r.c=false;r.l=false});placeList.forEach(x=>x.c=false);chList.forEach(x=>x.c=false);saveL();renderAll();try{localStorage.removeItem("dui-v2")}catch(e){}}};
+try{const s=JSON.parse(localStorage.getItem("dui-v2")||"null");if(s){ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});cks.forEach(i=>{if(s[i]!=null)$(i).checked=s[i]})}}catch(e){}
+</script>
+</body>
+</html>
