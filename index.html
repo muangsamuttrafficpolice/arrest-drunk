@@ -24,7 +24,7 @@ main{padding:16px;min-width:0}
 #pvdoc td,#pvdoc th{overflow-wrap:anywhere}
 #pvdoc .docx-wrapper>section.docx{margin:0 auto 16px!important;box-shadow:0 2px 8px #0006}
 @media(max-width:1000px){.app{grid-template-columns:1fr}#pvcol{position:static;height:75vh}}
-@media(min-width:1001px){body{height:100vh;display:flex;flex-direction:column;overflow:hidden}header{flex:none;padding:10px 16px}header p{display:none}.app{flex:1;min-height:0}main#formcol{overflow:auto;height:100%}#pvcol{position:static;height:100%}}
+@media(min-width:1001px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header{flex:none;padding:10px 16px}header p{display:none}.app{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch}main#formcol{overflow-y:auto;min-height:0}#pvcol{position:static;height:auto;min-height:0}}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
 h2{font-size:1.1rem;margin:0 0 6px;color:var(--acc)}
 label{display:block;font-size:.9rem;color:var(--mut);margin:10px 0 3px}
